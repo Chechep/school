@@ -25,13 +25,32 @@ export default function Contact() {
             <p className="text-gray-600 mb-3">
               ✉️ <strong>Email:</strong> info@lightjunioracademy.ac.ke
             </p>
-            <p className="text-gray-600">
+            <p className="text-gray-600 mb-8">
               🕒 <strong>Office Hours:</strong> Mon–Fri: 8:00 AM – 4:00 PM
             </p>
+
+            {/* Google Map Embed */}
+            <div className="rounded-lg overflow-hidden shadow-sm border border-gray-200">
+              <iframe
+                title="School Location"
+                src="https://www.google.com/maps?q=Moiben,+Kenya&output=embed"
+                width="100%"
+                height="220"
+                style={{ border: 0 }}
+                allowFullScreen=""
+                loading="lazy"
+              ></iframe>
+            </div>
           </div>
 
           {/* Contact Form */}
-          <form className="bg-white p-8 rounded-xl shadow-md">
+          <form
+            className="bg-white p-8 rounded-xl shadow-md"
+            onSubmit={(e) => {
+              e.preventDefault();
+              alert("Thank you! Your message has been received.");
+            }}
+          >
             <h2 className="text-2xl font-semibold text-green-700 mb-4">
               Send Us a Message
             </h2>
@@ -56,7 +75,7 @@ export default function Contact() {
               />
             </div>
 
-            <div className="mb-4">
+            <div className="mb-6">
               <label className="block text-gray-700 mb-2">Message</label>
               <textarea
                 className="w-full border border-gray-300 rounded-lg px-4 py-2 h-28 resize-none focus:outline-none focus:ring-2 focus:ring-green-500"
@@ -67,7 +86,7 @@ export default function Contact() {
 
             <button
               type="submit"
-              className="bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition font-semibold"
+              className="bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition font-semibold w-full md:w-auto"
             >
               Send Message
             </button>

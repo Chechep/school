@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X } from "lucide-react"; // icon library (install: npm i lucide-react)
+import { Menu, X } from "lucide-react"; // npm i lucide-react
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-
   const toggleMenu = () => setIsOpen(!isOpen);
 
   return (
@@ -12,7 +11,7 @@ export default function Navbar() {
       <div className="container mx-auto px-6 py-4 flex justify-between items-center">
         {/* Logo / School Name */}
         <Link to="/" className="text-2xl font-bold">
-          Greenfield Academy
+          Light Junior Academy
         </Link>
 
         {/* Desktop Menu */}
