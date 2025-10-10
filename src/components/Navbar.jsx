@@ -24,10 +24,10 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed w-full top-0 left-0 z-50 transition-all ${
+      className={`fixed w-full top-0 left-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-white shadow-md text-green-700"
-          : "bg-transparent text-white"
+          ? "backdrop-blur-md bg-white/70 shadow-md text-green-800"
+          : "bg-transparent text-green-900"
       }`}
     >
       <div className="container mx-auto flex items-center justify-between py-4 px-6">
@@ -67,7 +67,7 @@ export default function Navbar() {
 
       {/* Mobile Dropdown Menu */}
       <div
-        className={`md:hidden bg-green-700 text-white text-center transition-all duration-300 overflow-hidden ${
+        className={`md:hidden bg-green-700/90 backdrop-blur-md text-white text-center transition-all duration-300 overflow-hidden ${
           isOpen ? "max-h-64 py-4" : "max-h-0"
         }`}
       >
