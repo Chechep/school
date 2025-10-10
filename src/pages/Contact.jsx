@@ -1,45 +1,79 @@
-function Contact() {
+export default function Contact() {
   return (
-    <div className="p-10 max-w-2xl mx-auto">
-      <h1 className="text-3xl font-bold mb-6 text-green-600">Contact Us</h1>
-      
-      <form className="space-y-4 bg-white p-6 rounded-lg shadow-md">
-        <div>
-          <label className="block text-sm font-medium mb-1">Name</label>
-          <input
-            type="text"
-            placeholder="Your name"
-            className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
-          />
-        </div>
+    <div className="bg-gray-50 py-16 px-6">
+      <div className="container mx-auto text-center">
+        <h1 className="text-4xl font-bold text-green-700 mb-6">
+          Get in Touch
+        </h1>
+        <p className="text-gray-700 max-w-2xl mx-auto mb-10">
+          Have questions or need more information? Reach out to us — our team
+          will be happy to assist you.
+        </p>
 
-        <div>
-          <label className="block text-sm font-medium mb-1">Email</label>
-          <input
-            type="email"
-            placeholder="Your email"
-            className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
-          />
-        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto text-left">
+          {/* Contact Info */}
+          <div className="bg-white p-8 rounded-xl shadow-md">
+            <h2 className="text-2xl font-semibold text-green-700 mb-4">
+              Contact Information
+            </h2>
+            <p className="text-gray-600 mb-3">
+              📍 <strong>Address:</strong> Moiben, Kenya
+            </p>
+            <p className="text-gray-600 mb-3">
+              📞 <strong>Phone:</strong> +254 712 345 678
+            </p>
+            <p className="text-gray-600 mb-3">
+              ✉️ <strong>Email:</strong> info@lightjunioracademy.ac.ke
+            </p>
+            <p className="text-gray-600">
+              🕒 <strong>Office Hours:</strong> Mon–Fri: 8:00 AM – 4:00 PM
+            </p>
+          </div>
 
-        <div>
-          <label className="block text-sm font-medium mb-1">Message</label>
-          <textarea
-            rows="4"
-            placeholder="Write your message..."
-            className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
-          ></textarea>
-        </div>
+          {/* Contact Form */}
+          <form className="bg-white p-8 rounded-xl shadow-md">
+            <h2 className="text-2xl font-semibold text-green-700 mb-4">
+              Send Us a Message
+            </h2>
 
-        <button
-          type="submit"
-          className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition"
-        >
-          Send Message
-        </button>
-      </form>
+            <div className="mb-4">
+              <label className="block text-gray-700 mb-2">Full Name</label>
+              <input
+                type="text"
+                className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
+                placeholder="Enter your name"
+                required
+              />
+            </div>
+
+            <div className="mb-4">
+              <label className="block text-gray-700 mb-2">Email Address</label>
+              <input
+                type="email"
+                className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
+
+            <div className="mb-4">
+              <label className="block text-gray-700 mb-2">Message</label>
+              <textarea
+                className="w-full border border-gray-300 rounded-lg px-4 py-2 h-28 resize-none focus:outline-none focus:ring-2 focus:ring-green-500"
+                placeholder="Write your message..."
+                required
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              className="bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition font-semibold"
+            >
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
     </div>
   );
 }
-
-export default Contact;

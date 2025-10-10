@@ -5,7 +5,12 @@ export default {
     "./src/**/*.{js,jsx,ts,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        primary: "#166534", // deep green
+        secondary: "#22c55e", // light accent green
+      },  
+    },
   },
   plugins: [],
 }
