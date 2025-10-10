@@ -1,88 +1,91 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { Menu, X } from "lucide-react"; // npm i lucide-react
+import { useState, useEffect } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { Menu, X } from "lucide-react";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   const toggleMenu = () => setIsOpen(!isOpen);
 
+  const navLinks = [
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+    { name: "Academics", path: "/academics" },
+    { name: "News", path: "/news" },
+    { name: "Contact", path: "/contact" },
+  ];
+
   return (
-    <nav className="bg-green-600 text-white shadow-md">
-      <div className="container mx-auto px-6 py-4 flex justify-between items-center">
-        {/* Logo / School Name */}
-        <Link to="/" className="text-2xl font-bold">
+    <nav
+      className={`fixed w-full top-0 left-0 z-50 transition-all ${
+        scrolled
+          ? "bg-white shadow-md text-green-700"
+          : "bg-transparent text-white"
+      }`}
+    >
+      <div className="container mx-auto flex items-center justify-between py-4 px-6">
+        {/* Logo / Brand */}
+        <Link
+          to="/"
+          className="text-2xl font-bold tracking-wide hover:opacity-90 transition"
+        >
           Light Junior Academy
         </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex space-x-8 font-medium">
-          <Link to="/" className="hover:text-gray-200 transition">
-            Home
-          </Link>
-          <Link to="/about" className="hover:text-gray-200 transition">
-            About
-          </Link>
-          <Link to="/academics" className="hover:text-gray-200 transition">
-            Academics
-          </Link>
-          <Link to="/news" className="hover:text-gray-200 transition">
-            News
-          </Link>
-          <Link to="/contact" className="hover:text-gray-200 transition">
-            Contact
-          </Link>
+        <div className="hidden md:flex items-center space-x-8 font-medium">
+          {navLinks.map((link) => (
+            <NavLink
+              key={link.name}
+              to={link.path}
+              className={({ isActive }) =>
+                `hover:text-green-600 transition ${
+                  isActive ? "text-green-600 font-semibold" : ""
+                }`
+              }
+            >
+              {link.name}
+            </NavLink>
+          ))}
         </div>
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden focus:outline-none"
           onClick={toggleMenu}
-          aria-label="Toggle menu"
+          className="md:hidden focus:outline-none hover:opacity-80"
         >
           {isOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
       </div>
 
-      {/* Mobile Dropdown */}
-      {isOpen && (
-        <div className="md:hidden bg-green-700 px-6 py-4 space-y-4 text-center">
-          <Link
-            to="/"
-            className="block hover:text-gray-200 transition"
-            onClick={toggleMenu}
+      {/* Mobile Dropdown Menu */}
+      <div
+        className={`md:hidden bg-green-700 text-white text-center transition-all duration-300 overflow-hidden ${
+          isOpen ? "max-h-64 py-4" : "max-h-0"
+        }`}
+      >
+        {navLinks.map((link) => (
+          <NavLink
+            key={link.name}
+            to={link.path}
+            onClick={() => setIsOpen(false)}
+            className={({ isActive }) =>
+              `block py-2 text-lg hover:bg-green-600 transition ${
+                isActive ? "bg-green-600 font-semibold" : ""
+              }`
+            }
           >
-            Home
-          </Link>
-          <Link
-            to="/about"
-            className="block hover:text-gray-200 transition"
-            onClick={toggleMenu}
-          >
-            About
-          </Link>
-          <Link
-            to="/academics"
-            className="block hover:text-gray-200 transition"
-            onClick={toggleMenu}
-          >
-            Academics
-          </Link>
-          <Link
-            to="/news"
-            className="block hover:text-gray-200 transition"
-            onClick={toggleMenu}
-          >
-            News
-          </Link>
-          <Link
-            to="/contact"
-            className="block hover:text-gray-200 transition"
-            onClick={toggleMenu}
-          >
-            Contact
-          </Link>
-        </div>
-      )}
+            {link.name}
+          </NavLink>
+        ))}
+      </div>
     </nav>
   );
 }
