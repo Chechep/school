@@ -22,8 +22,8 @@ export default function Hero() {
           Empowering Young Minds for a Brighter Future
         </h1>
         <p className="text-lg md:text-xl mb-8 text-gray-100">
-          Welcome to Light Junior Academy, where faith, knowledge, and purpose
-          come together — and every child shines.
+          Welcome to Light Junior Academy, where faith, knowledge and purpose
+          come together and every child shines.
         </p>
 
         {/* Apply Button */}
