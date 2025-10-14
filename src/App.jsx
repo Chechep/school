@@ -7,6 +7,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import News from "./pages/News";
 import SingleNews from "./pages/SingleNews";
+import Apply from "./pages/Apply";
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/news" element={<News />} />
           <Route path="/news/:id" element={<SingleNews />} />
+          <Route path="/apply" element={<Apply />} />
         </Routes>
       </main>
       <Footer />
